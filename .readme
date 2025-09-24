@@ -1,0 +1,39 @@
+Chatbot com RAF que responde com base em documentos reais da empresa 
+
+Objetivos:
+- Compreender perguntas dos usuários
+- Usar documentos como referência
+- Agilidade no atendimento, redução de custos e consistência
+- Fornecer respostas claras
+- Fácil atualização de documentos, mantendo o sistema sempre atual
+
+EXEMPLO DE FLUXO:
+Usuário: "Como ver meu holerite?" > [Busca em banco de dados vetorial] > LLM responde: "Você pode ver o seu holerite neste link:"
+
+RAG: Retrievel Augumented Generation -> combina LLM com Recupeção de documentos externos. A técnica integra novas informações a LLM para aprimorar suas perguntas
+
+FASE DE INDEXÇÂO:
+Data Loading (carregando os documentos) > Data Splitting (quebrando os documentos em pequenas partes) > Data Embedding (covnersão dos textos em números) > Vector DB
+
+FASE DE RECUPERAÇÂO E GERAÇÂO:
+User Query <é comparada com> Data Embbedings (os dados quebrados) & <é enviada para> LLM
+Quando a Query é reconhecida pelos dados "quebrados" da etapa Vector Embbedings, ela pega os dados lá com Vector DB e concatena as informações com a query do user. Dessa forma, a LLM gera a resposta
+
+
+Pontos revisados durante o desenvolvimento:
+
+- RAG e Histórico de chat (pipeline com LangChain)
+- Busca Vetorial (FAISS - vector database)
+- Parsing / pré-processamento de documentos - PyMuPDF
+- Interface do user - Streamlit
+
+----------------------------
+
+Inslale as bilbiotecas:
+
+pip install pymupdf
+pip install langchain sentence-transformers
+pip install python-dotenv
+pip install streamlit
+pip install -q  langchain langchain-community langchain-groq
+pip install faiss-cpu
